@@ -17,7 +17,7 @@ public class KeyboardService {
         this.localizationService = localizationService;
     }
 
-    public ReplyKeyboard mainMenu(Long chatId) {
+    public ReplyKeyboard mainMenu() {
         List<KeyboardRow> keyboard = new ArrayList<>();
 
         KeyboardRow row1 = new KeyboardRow();

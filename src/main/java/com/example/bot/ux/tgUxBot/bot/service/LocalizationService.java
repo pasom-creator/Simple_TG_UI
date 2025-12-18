@@ -16,9 +16,8 @@ public class LocalizationService {
 
 
     public String getLocalizedMessage(
-//            Long chatId,
             String key,
-            Object ... args
+            Object... args
     ) {
         return messageSource.getMessage(key, args, locale);
     }

@@ -12,7 +12,7 @@ import org.telegram.telegrambots.meta.api.objects.Update;
 import java.util.Locale;
 
 @Component
-public class LanguageCallBackCommand implements Command{
+public class LanguageCallBackCommand implements Command {
     private final ApplicationEventPublisher eventPublisher;
     private final LocalizationService localizationService;
     private final KeyboardService keyboardService;
@@ -27,7 +27,7 @@ public class LanguageCallBackCommand implements Command{
 
     @Override
     public boolean canHandle(Update update) {
-        if(!update.hasCallbackQuery()) {
+        if (!update.hasCallbackQuery()) {
             return false;
         }
         String callbackData = update.getCallbackQuery().getData();
@@ -57,14 +57,15 @@ public class LanguageCallBackCommand implements Command{
                 .messageId(messageId)
                 .text(switched)
                 .build();
-        eventPublisher.publishEvent(new MessageEvent(this,editMessage));
+        eventPublisher.publishEvent(new MessageEvent(this, editMessage));
 
         SendMessage message = SendMessage
                 .builder()
                 .chatId(chatId)
-                .replyMarkup(keyboardService.mainMenu(chatId))
+                .text(localizationService.getLocalizedMessage("menu.welcome"))
+                .replyMarkup(keyboardService.mainMenu())
                 .build();
-        eventPublisher.publishEvent(new MessageEvent(this,message));
+        eventPublisher.publishEvent(new MessageEvent(this, message));
     }
 
     @Override

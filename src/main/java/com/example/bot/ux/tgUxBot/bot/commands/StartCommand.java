@@ -27,7 +27,6 @@ public class StartCommand implements Command{
         if (!update.hasMessage() || !update.getMessage().hasText()) {
             return false;
         }
-//        Long chatId = update.getMessage().getChatId();
         String localizedMessage = localizationService.getLocalizedMessage("menu.start");
         return update.getMessage().getText().equals(localizedMessage);
     }
@@ -41,7 +40,7 @@ public class StartCommand implements Command{
                     .builder()
                     .chatId(chatId)
                     .text(localizedMessage)
-                    .replyMarkup(keyboardService.mainMenu(chatId))
+                    .replyMarkup(keyboardService.mainMenu())
                     .build();
             eventPublisher.publishEvent(new MessageEvent(this, message));
         }

@@ -22,7 +22,6 @@ public class AboutCommand implements Command{
         if (!update.hasMessage() || !update.getMessage().hasText()) {
             return false;
         }
-//        Long chatId = update.getMessage().getChatId();
         String localizedMessage = localizationService.getLocalizedMessage("menu.about");
         return update.getMessage().getText().equals(localizedMessage);
     }
